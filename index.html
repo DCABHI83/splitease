@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SplitEase – Split Expenses Effortlessly</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=Syne:wght@700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="css/base.css"/>
+<link rel="stylesheet" href="css/landing.css"/>
+<link rel="stylesheet" href="css/auth.css"/>
+<link rel="stylesheet" href="css/app.css"/>
+<link rel="stylesheet" href="css/components.css"/>
+</head>
+<body>
+
+<!-- ============================== LANDING PAGE ============================== -->
+<div id="page-landing" class="page">
+  <div class="landing-noise"></div>
+  <div class="glow-orb orb1"></div>
+  <div class="glow-orb orb2"></div>
+  <div class="glow-orb orb3"></div>
+  <nav class="landing-nav">
+    <div class="flex items-center gap-3">
+      <div style="background:var(--accent);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-bolt text-sm" style="color:#0e0f14"></i></div>
+      <span class="syne font-bold text-base" style="color:var(--text)">SplitEase</span>
+    </div>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#features" class="text-sm font-semibold" style="color:var(--muted);text-decoration:none;transition:0.2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">Features</a>
+      <a href="#stats" class="text-sm font-semibold" style="color:var(--muted);text-decoration:none;transition:0.2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">About</a>
+      <a href="#testimonials" class="text-sm font-semibold" style="color:var(--muted);text-decoration:none;transition:0.2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">Reviews</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="btn-ghost" style="padding:8px 18px;font-size:13px" onclick="showPage('auth');switchAuthTab('login')">Login</button>
+      <button class="btn-primary" style="padding:8px 18px;font-size:13px" onclick="showPage('auth');switchAuthTab('register')">Get Started</button>
+    </div>
+  </nav>
+  <section class="hero">
+    <div class="hero-badge"><i class="fas fa-star" style="font-size:10px"></i> Trusted by 50,000+ users across India</div>
+    <h1 class="hero-title">Split bills.<br/><span class="grad">Zero friction.</span></h1>
+    <p class="hero-sub">SplitEase makes sharing expenses with friends, roommates, and travel buddies effortless — with real-time tracking, smart reminders, and beautiful analytics.</p>
+    <div class="hero-cta">
+      <button class="btn-primary" style="padding:14px 32px;font-size:15px;border-radius:12px" onclick="showPage('auth');switchAuthTab('register')"><i class="fas fa-rocket mr-2"></i>Start for Free</button>
+      <button class="btn-ghost" style="padding:14px 32px;font-size:15px;border-radius:12px" onclick="showPage('auth');switchAuthTab('login')"><i class="fas fa-sign-in-alt mr-2"></i>Sign In</button>
+    </div>
+    <div style="margin-top:64px;width:100%;max-width:800px;border-radius:20px;border:1px solid var(--border);background:var(--surface);padding:20px;animation:fadeSlideUp 0.8s 0.5s ease both;box-shadow:0 40px 120px rgba(0,0,0,0.5);">
+      <div style="display:flex;gap:8px;margin-bottom:16px;"><div style="width:12px;height:12px;border-radius:50%;background:#f87171;"></div><div style="width:12px;height:12px;border-radius:50%;background:#fbbf24;"></div><div style="width:12px;height:12px;border-radius:50%;background:#34d399;"></div></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px;">
+        <div style="background:rgba(110,231,183,0.08);border:1px solid rgba(110,231,183,0.15);border-radius:12px;padding:14px;"><div style="font-size:11px;color:var(--muted);margin-bottom:6px;">You are owed</div><div style="font-size:22px;font-weight:900;color:var(--accent)">₹4,250</div></div>
+        <div style="background:rgba(129,140,248,0.08);border:1px solid rgba(129,140,248,0.15);border-radius:12px;padding:14px;"><div style="font-size:11px;color:var(--muted);margin-bottom:6px;">You owe</div><div style="font-size:22px;font-weight:900;color:var(--accent2)">₹1,800</div></div>
+        <div style="background:rgba(251,146,60,0.08);border:1px solid rgba(251,146,60,0.15);border-radius:12px;padding:14px;"><div style="font-size:11px;color:var(--muted);margin-bottom:6px;">Spent</div><div style="font-size:22px;font-weight:900;color:var(--accent3)">₹21,600</div></div>
+      </div>
+      <div style="height:80px;background:var(--surface2);border-radius:10px;display:flex;align-items:flex-end;padding:10px;gap:6px;overflow:hidden;">
+        <div style="flex:1;background:rgba(129,140,248,0.4);border-radius:4px;height:40%"></div><div style="flex:1;background:rgba(129,140,248,0.4);border-radius:4px;height:60%"></div><div style="flex:1;background:rgba(129,140,248,0.4);border-radius:4px;height:50%"></div><div style="flex:1;background:rgba(129,140,248,0.4);border-radius:4px;height:75%"></div><div style="flex:1;background:rgba(129,140,248,0.4);border-radius:4px;height:55%"></div><div style="flex:1;background:var(--accent);border-radius:4px;height:90%"></div>
+      </div>
+    </div>
+  </section>
+  <section id="features" class="features">
+    <div class="section-label">Everything you need</div>
+    <h2 class="section-title">Built for how people<br/>actually split money</h2>
+    <p style="color:var(--muted);max-width:500px;line-height:1.7">From weekend trips to monthly rent — SplitEase handles every scenario with elegance and precision.</p>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(110,231,183,0.12);"><span>⚡</span></div><div class="feature-name">Instant Splitting</div><div class="feature-desc">Add an expense and split equally, by percentage, or exact amounts in seconds. No mental math required.</div></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(129,140,248,0.12);"><span>📊</span></div><div class="feature-name">Rich Analytics</div><div class="feature-desc">Visualize your spending with beautiful charts — monthly trends, category breakdowns, and balance graphs.</div></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(251,146,60,0.12);"><span>🔔</span></div><div class="feature-name">Smart Reminders</div><div class="feature-desc">Set automatic nudges for friends who owe you. No more awkward conversations.</div></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(248,113,113,0.12);"><span>🎯</span></div><div class="feature-name">Budget Limits</div><div class="feature-desc">Set monthly spending limits per category. Get warned at 80% and alerted when you go over budget.</div></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(56,189,248,0.12);"><span>👥</span></div><div class="feature-name">Groups & Friends</div><div class="feature-desc">Create groups for trips, flat expenses, or office lunches. Add members anytime and track group totals.</div></div>
+      <div class="feature-card"><div class="feature-icon" style="background:rgba(251,191,36,0.12);"><span>🤝</span></div><div class="feature-name">One-tap Settle Up</div><div class="feature-desc">Record settlements via UPI, cash, or bank transfer. Balances update instantly across all your friends.</div></div>
+    </div>
+  </section>
+  <div id="stats" class="stats-bar">
+    <div class="stats-inner">
+      <div><div class="stat-num">50K+</div><div class="stat-lbl">Active Users</div></div>
+      <div><div class="stat-num">₹2Cr+</div><div class="stat-lbl">Expenses Tracked</div></div>
+      <div><div class="stat-num">99.9%</div><div class="stat-lbl">Uptime</div></div>
+      <div><div class="stat-num">4.9★</div><div class="stat-lbl">User Rating</div></div>
+    </div>
+  </div>
+  <section id="testimonials" class="testimonials">
+    <div class="section-label">What users say</div>
+    <h2 class="section-title">Loved by thousands</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"Finally an app that doesn't make splitting Goa trip expenses feel like filing taxes. Beautiful UI and works flawlessly."</p><div class="t-author"><div class="t-avatar" style="background:rgba(110,231,183,0.2);color:var(--accent)">RS</div><div><div style="font-size:13px;font-weight:700;">Rohit Sharma</div><div style="font-size:12px;color:var(--muted);">Software Engineer, Bangalore</div></div></div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"The budget limit feature is a game changer. I finally know where my money goes every month. The charts are gorgeous."</p><div class="t-author"><div class="t-avatar" style="background:rgba(129,140,248,0.2);color:var(--accent2)">PN</div><div><div style="font-size:13px;font-weight:700;">Priya Nair</div><div style="font-size:12px;color:var(--muted);">Product Manager, Mumbai</div></div></div></div>
+      <div class="testimonial-card"><div class="t-stars">★★★★★</div><p class="t-text">"My flatmates and I used to argue about bills every month. SplitEase ended all of that. 10/10 recommend."</p><div class="t-author"><div class="t-avatar" style="background:rgba(251,146,60,0.2);color:var(--accent3)">KM</div><div><div style="font-size:13px;font-weight:700;">Karan Mehta</div><div style="font-size:12px;color:var(--muted);">Designer, Delhi</div></div></div></div>
+    </div>
+  </section>
+  <footer class="landing-footer">© 2025 SplitEase · Made with ❤️ for splitting without stress</footer>
+</div>
+
+<!-- ============================== AUTH PAGE ============================== -->
+<div id="page-auth" class="page">
+  <div class="auth-orb1"></div>
+  <div class="auth-orb2"></div>
+  <div style="position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:24px;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:32px;">
+      <div style="background:var(--accent);width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-bolt" style="color:#0e0f14"></i></div>
+      <span class="syne font-bold text-xl" style="color:var(--text)">SplitEase</span>
+    </div>
+    <div class="auth-card">
+      <div class="auth-tab-bar">
+        <div class="auth-tab " id="tab-login" onclick="switchAuthTab('login')">Sign In</div>
+        <div class="auth-tab" id="tab-register" onclick="switchAuthTab('register')">Create Account</div>
+      </div>
+      <!-- LOGIN FORM -->
+      <div id="auth-login">
+        <h2 class="text-xl font-extrabold serif mb-1">Welcome back</h2>
+        <p class="text-sm mb-6" style="color:var(--muted)">Sign in to your SplitEase account</p>
+        <div class="space-y-4">
+          <div><label>Email</label><input class="input" id="login-email" type="email" placeholder="you@email.com" onkeydown="if(event.key==='Enter')doLogin()"/><div id="login-email-err" class="error-msg" style="display:none"></div></div>
+          <div><label>Password</label><input class="input" id="login-password" type="password" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()"/><div id="login-pass-err" class="error-msg" style="display:none"></div></div>
+          <div id="login-general-err" class="error-msg" style="display:none"></div>
+          <button class="btn-primary w-full mt-2" onclick="doLogin()"><i class="fas fa-sign-in-alt mr-2"></i>Sign In</button>
+        </div>
+        <p class="text-center text-sm mt-5" style="color:var(--muted)">No account? <span class="font-bold cursor-pointer" style="color:var(--accent)" onclick="switchAuthTab('register')">Create one →</span></p>
+        <button class="btn-ghost w-full mt-3" style="font-size:13px" onclick="showPage('landing')"><i class="fas fa-arrow-left mr-2"></i>Back to Home</button>
+      </div>
+      <!-- REGISTER FORM -->
+      <div id="auth-register" style="display:none">
+        <h2 class="text-xl font-extrabold serif mb-1">Create your account</h2>
+        <p class="text-sm mb-6" style="color:var(--muted)">Start splitting expenses in seconds</p>
+        <div class="space-y-4">
+          <div><label>Full Name</label><input class="input" id="reg-name" placeholder="Your full name" onkeydown="if(event.key==='Enter')doRegister()"/><div id="reg-name-err" class="error-msg" style="display:none"></div></div>
+          <div><label>Email</label><input class="input" id="reg-email" type="email" placeholder="you@email.com" onkeydown="if(event.key==='Enter')doRegister()"/><div id="reg-email-err" class="error-msg" style="display:none"></div></div>
+          <div><label>Phone (optional)</label><input class="input" id="reg-phone" type="tel" placeholder="+91 ..."/></div>
+          <div><label>Password</label><input class="input" id="reg-password" type="password" placeholder="Min. 6 characters" onkeydown="if(event.key==='Enter')doRegister()"/><div id="reg-pass-err" class="error-msg" style="display:none"></div></div>
+          <div><label>Confirm Password</label><input class="input" id="reg-confirm" type="password" placeholder="Repeat password" onkeydown="if(event.key==='Enter')doRegister()"/><div id="reg-confirm-err" class="error-msg" style="display:none"></div></div>
+          <div id="reg-general-err" class="error-msg" style="display:none"></div>
+          <button class="btn-primary w-full mt-2" onclick="doRegister()"><i class="fas fa-user-plus mr-2"></i>Create Account</button>
+        </div>
+        <p class="text-center text-sm mt-5" style="color:var(--muted)">Already have an account? <span class="font-bold cursor-pointer" style="color:var(--accent)" onclick="switchAuthTab('login')">Sign in →</span></p>
+        <button class="btn-ghost w-full mt-3" style="font-size:13px" onclick="showPage('landing')"><i class="fas fa-arrow-left mr-2"></i>Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== APP PAGE ============================== -->
+<div id="page-app" class="page">
+  <!-- Hamburger -->
+  <button id="hamburger" onclick="toggleSidebar()"><i class="fas fa-bars"></i></button>
+  <div id="sidebar-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:49;" onclick="toggleSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div style="padding:20px 16px 12px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;">
+        <div style="background:var(--accent);width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fas fa-bolt text-xs" style="color:#0e0f14"></i></div>
+        <span class="syne font-bold" style="color:var(--text);font-size:15px">SplitEase</span>
+      </div>
+      <!-- User profile chip -->
+      <div style="background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:16px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="avatar" id="sidebar-avatar" style="background:rgba(110,231,183,0.2);color:var(--accent);width:36px;height:36px;font-size:13px;">?</div>
+          <div style="min-width:0;">
+            <div class="font-bold text-sm truncate" id="sidebar-name">User</div>
+            <div class="text-xs truncate" style="color:var(--muted)" id="sidebar-email">email</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav style="padding:0 8px;flex:1;overflow-y:auto;">
+      <div class="nav-item active" onclick="showSection('dashboard',this)"><span class="nav-icon"><i class="fas fa-home"></i></span>Dashboard</div>
+      <div class="nav-item" onclick="showSection('expenses',this)"><span class="nav-icon"><i class="fas fa-receipt"></i></span>Expenses</div>
+      <div class="nav-item" onclick="showSection('friends',this)"><span class="nav-icon"><i class="fas fa-user-friends"></i></span>Friends</div>
+      <div class="nav-item" onclick="showSection('groups',this)"><span class="nav-icon"><i class="fas fa-layer-group"></i></span>Groups</div>
+      <div class="nav-item" onclick="showSection('reminders',this)"><span class="nav-icon"><i class="fas fa-bell"></i></span>Reminders<span id="reminder-badge" style="display:none;background:var(--accent3);color:#0e0f14;border-radius:20px;font-size:10px;font-weight:800;padding:1px 6px;margin-left:auto;">!</span></div>
+      <div class="nav-item" onclick="showSection('analytics',this)"><span class="nav-icon"><i class="fas fa-chart-bar"></i></span>Analytics</div>
+      <div class="nav-item" onclick="showSection('settings',this)"><span class="nav-icon"><i class="fas fa-cog"></i></span>Settings</div>
+    </nav>
+    <div style="padding:12px 16px;border-top:1px solid var(--border);">
+      <button class="btn-ghost w-full" style="font-size:13px" onclick="logout()"><i class="fas fa-sign-out-alt mr-2"></i>Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- DASHBOARD -->
+    <div id="sec-dashboard" class="section active">
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <div>
+          <h1 class="text-2xl font-extrabold serif" id="dash-greeting">Good morning 👋</h1>
+          <p class="text-sm mt-1" style="color:var(--muted)" id="dash-date"></p>
+        </div>
+        <div class="flex gap-3">
+          <button class="btn-ghost" style="font-size:13px;padding:8px 14px" onclick="openModal('budgetModal')"><i class="fas fa-wallet mr-1"></i>Budget</button>
+          <button class="btn-primary" onclick="openModal('addExpenseModal')"><i class="fas fa-plus mr-1"></i>Add Expense</button>
+        </div>
+      </div>
+      <!-- Stat cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="stat-card green"><div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--muted)">You are owed</div><div class="text-2xl font-extrabold" style="color:var(--accent)" id="stat-owed">₹0</div></div>
+        <div class="stat-card purple"><div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--muted)">You owe</div><div class="text-2xl font-extrabold" style="color:var(--accent2)" id="stat-owe">₹0</div></div>
+        <div class="stat-card orange"><div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--muted)">Monthly Spent</div><div class="text-2xl font-extrabold" style="color:var(--accent3)" id="stat-spent">₹0</div><div id="budget-warn" class="text-xs mt-1 warn-flash" style="color:var(--danger);display:none">⚠️ Over budget!</div></div>
+        <div class="stat-card red"><div class="text-xs font-bold uppercase tracking-widest mb-2" style="color:var(--muted)">Total Expenses</div><div class="text-2xl font-extrabold" id="stat-total">0</div></div>
+      </div>
+      <!-- Charts row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+        <div class="dash-chart-card lg:col-span-2">
+          <div class="flex items-center justify-between mb-3"><h3 class="font-bold text-sm" style="color:var(--muted)">Monthly Spending</h3><span class="mini-stat up" id="dash-monthly-trend"></span></div>
+          <div style="position:relative;height:200px"><canvas id="dashMonthBar"></canvas></div>
+        </div>
+        <div class="dash-chart-card">
+          <h3 class="font-bold text-sm mb-3" style="color:var(--muted)">By Category</h3>
+          <div style="position:relative;height:130px"><canvas id="dashCatDonut"></canvas></div>
+          <div id="dash-cat-legend" class="space-y-1 mt-3"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
+        <div class="dash-chart-card">
+          <h3 class="font-bold text-sm mb-3" style="color:var(--muted)">Spending Trend</h3>
+          <div style="position:relative;height:150px"><canvas id="dashLineChart"></canvas></div>
+        </div>
+        <div class="dash-chart-card">
+          <h3 class="font-bold text-sm mb-3" style="color:var(--muted)">Friend Balances</h3>
+          <div style="position:relative;height:150px"><canvas id="dashBalanceBar"></canvas></div>
+        </div>
+        <div class="dash-chart-card">
+          <h3 class="font-bold text-sm mb-3" style="color:var(--muted)">Budget Ring</h3>
+          <div style="position:relative;width:120px;height:120px;margin:0 auto">
+            <canvas id="dashBudgetRing"></canvas>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+              <div class="font-extrabold text-lg" id="dash-ring-pct">0%</div>
+            </div>
+          </div>
+          <div class="text-xs text-center mt-2" style="color:var(--muted)" id="dash-budget-status">Set a budget to track</div>
+        </div>
+      </div>
+      <!-- Insights + Recent -->
+      <div id="dash-insights" class="flex flex-wrap gap-2 mb-4"></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card"><h2 class="font-extrabold text-base mb-4">Recent Expenses</h2><div id="recent-expenses-list"></div></div>
+        <div class="card"><h2 class="font-extrabold text-base mb-4">Balances</h2><div id="balance-list"></div></div>
+      </div>
+    </div>
+
+    <!-- FRIENDS -->
+    <div id="sec-friends" class="section">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-extrabold serif">Friends</h1><p class="text-sm mt-1" style="color:var(--muted)">Manage friends & balances</p></div>
+        <button class="btn-primary" onclick="openModal('addFriendModal')"><i class="fas fa-user-plus mr-2"></i>Add Friend</button>
+      </div>
+      <div class="mb-4"><input class="input" placeholder="🔍 Search friends..." oninput="renderFriends(this.value)"/></div>
+      <div id="friends-list"></div>
+    </div>
+
+    <!-- GROUPS -->
+    <div id="sec-groups" class="section">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-extrabold serif">Groups</h1><p class="text-sm mt-1" style="color:var(--muted)">Shared expense groups</p></div>
+        <button class="btn-primary" onclick="openModal('addGroupModal')"><i class="fas fa-plus mr-2"></i>New Group</button>
+      </div>
+      <div id="groups-list" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- EXPENSES -->
+    <div id="sec-expenses" class="section">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-extrabold serif">All Expenses</h1><p class="text-sm mt-1" style="color:var(--muted)">Track every transaction</p></div>
+        <button class="btn-primary" onclick="openModal('addExpenseModal')"><i class="fas fa-plus mr-2"></i>Add Expense</button>
+      </div>
+      <div class="card mb-4 flex flex-wrap gap-3 items-center">
+        <div class="flex flex-wrap gap-2">
+          <span class="tab active" onclick="filterExpenses('all',this)">All</span>
+          <span class="tab" onclick="filterExpenses('food',this)">🍔 Food</span>
+          <span class="tab" onclick="filterExpenses('travel',this)">✈️ Travel</span>
+          <span class="tab" onclick="filterExpenses('rent',this)">🏠 Rent</span>
+          <span class="tab" onclick="filterExpenses('entertainment',this)">🎬 Fun</span>
+          <span class="tab" onclick="filterExpenses('utilities',this)">💡 Utilities</span>
+        </div>
+        <input class="input" style="width:190px;flex-shrink:0" placeholder="Search expenses..." oninput="searchExpenses(this.value)"/>
+      </div>
+      <div class="card"><div id="all-expenses-list"></div></div>
+    </div>
+
+    <!-- REMINDERS -->
+    <div id="sec-reminders" class="section">
+      <div class="flex items-center justify-between mb-6">
+        <div><h1 class="text-2xl font-extrabold serif">Reminders</h1><p class="text-sm mt-1" style="color:var(--muted)">Send nudges to friends</p></div>
+        <button class="btn-primary" onclick="openModal('addReminderModal')"><i class="fas fa-plus mr-2"></i>Add Reminder</button>
+      </div>
+      <div id="reminders-list"></div>
+    </div>
+
+    <!-- ANALYTICS -->
+    <div id="sec-analytics" class="section">
+      <div class="mb-6"><h1 class="text-2xl font-extrabold serif">Analytics</h1><p class="text-sm mt-1" style="color:var(--muted)">Visual breakdown of your spending</p></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+        <div class="card flex flex-col items-center justify-center py-6">
+          <h3 class="font-bold text-sm mb-5" style="color:var(--muted)">Monthly Budget</h3>
+          <div style="position:relative;width:160px;height:160px">
+            <canvas id="budgetDonutChart" width="160" height="160"></canvas>
+            <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;">
+              <div class="text-xl font-extrabold" id="ring-spent">₹0</div>
+              <div class="text-xs" style="color:var(--muted)" id="ring-limit">of ₹0 limit</div>
+            </div>
+          </div>
+          <button class="btn-ghost mt-4" style="font-size:12px;padding:6px 14px" onclick="openModal('budgetModal')"><i class="fas fa-edit mr-1"></i>Edit Budget</button>
+        </div>
+        <div class="md:col-span-2 card">
+          <h3 class="font-bold text-sm mb-4" style="color:var(--muted)">Category Budgets vs Spending</h3>
+          <div id="category-budget-bars"></div>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div class="card"><h3 class="font-bold text-sm mb-4" style="color:var(--muted)">Spending by Category</h3><div style="position:relative;height:260px"><canvas id="catDoughnut"></canvas></div></div>
+        <div class="card"><h3 class="font-bold text-sm mb-4" style="color:var(--muted)">Monthly Trend</h3><div style="position:relative;height:260px"><canvas id="monthBar"></canvas></div></div>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card"><h3 class="font-bold text-sm mb-4" style="color:var(--muted)">Friends Balance</h3><div style="position:relative;height:240px"><canvas id="friendBar"></canvas></div></div>
+        <div class="card"><h3 class="font-bold text-sm mb-4" style="color:var(--muted)">Cumulative Spend (Line)</h3><div style="position:relative;height:240px"><canvas id="lineChart"></canvas></div></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div id="sec-settings" class="section">
+      <div class="mb-6"><h1 class="text-2xl font-extrabold serif">Settings</h1><p class="text-sm mt-1" style="color:var(--muted)">Profile, budget limits & preferences</p></div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="card">
+          <h2 class="font-bold text-base mb-4">Profile</h2>
+          <div class="flex items-center gap-4 mb-5">
+            <div class="avatar" style="background:rgba(110,231,183,0.2);color:var(--accent);width:56px;height:56px;font-size:20px;" id="settings-avatar">?</div>
+            <div><div class="font-bold" id="settings-name-display">User</div><div class="text-sm" style="color:var(--muted)" id="settings-email-display">email</div><span class="badge badge-green mt-1">Member</span></div>
+          </div>
+          <div class="space-y-3">
+            <div><label>Display Name</label><input class="input" id="profile-name" placeholder="Your name"/></div>
+            <div><label>Email</label><input class="input" id="profile-email" type="email" placeholder="you@email.com"/></div>
+            <div><label>Phone</label><input class="input" id="profile-phone" type="tel" placeholder="+91 ..."/></div>
+            <div><label>Default Currency</label><select class="input" id="profile-currency"><option value="INR">₹ INR</option><option value="USD">$ USD</option><option value="EUR">€ EUR</option></select></div>
+            <button class="btn-primary w-full" onclick="saveProfile()">Save Changes</button>
+          </div>
+        </div>
+        <div class="card">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-bold text-base">Monthly Budget Limits</h2>
+            <button class="btn-primary" style="padding:7px 14px;font-size:13px" onclick="saveBudgetLimits()"><i class="fas fa-save mr-1"></i>Save</button>
+          </div>
+          <div class="mb-4"><label>Total Monthly Limit (₹)</label><input class="input" type="number" id="setting-total-limit" placeholder="e.g. 20000"/></div>
+          <div class="text-xs font-bold uppercase tracking-widest mb-3" style="color:var(--muted)">Per Category Limits</div>
+          <div id="cat-limit-inputs" class="space-y-2"></div>
+        </div>
+        <div class="card">
+          <h2 class="font-bold text-base mb-4">Notifications</h2>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between"><div><div class="font-semibold text-sm">Budget alerts (80%+)</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+            <div class="flex items-center justify-between"><div><div class="font-semibold text-sm">Payment reminders</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+            <div class="flex items-center justify-between"><div><div class="font-semibold text-sm">New expense alerts</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+            <div class="flex items-center justify-between"><div><div class="font-semibold text-sm">Monthly reports</div></div><label class="toggle"><input type="checkbox" checked/><span class="toggle-slider"></span></label></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="font-bold text-base mb-4" style="color:var(--danger)">Danger Zone</h2>
+          <div class="space-y-3">
+            <button class="btn-danger w-full" onclick="confirmDeleteAll()"><i class="fas fa-trash mr-2"></i>Delete All My Data</button>
+            <button class="btn-danger w-full" onclick="logout()"><i class="fas fa-sign-out-alt mr-2"></i>Logout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- ============================== MODALS ============================== -->
+<!-- Add Expense -->
+<div class="modal-overlay" id="addExpenseModal">
+  <div class="modal">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif">Add Expense</h2><button onclick="closeModal('addExpenseModal')" class="close-btn">✕</button></div>
+    <div class="space-y-4">
+      <div><label>Description *</label><input class="input" id="exp-desc" placeholder="e.g. Dinner at restaurant"/></div>
+      <div class="grid grid-cols-2 gap-3">
+        <div><label>Amount (₹) *</label><input class="input" id="exp-amount" type="number" placeholder="0.00"/></div>
+        <div><label>Category</label><select class="input" id="exp-cat"><option value="food">🍔 Food</option><option value="travel">✈️ Travel</option><option value="rent">🏠 Rent</option><option value="entertainment">🎬 Entertainment</option><option value="utilities">💡 Utilities</option><option value="other">📦 Other</option></select></div>
+      </div>
+      <div><label>Paid by</label><select class="input" id="exp-paidby"></select></div>
+      <div><label>Split with</label><div id="split-checkboxes" class="space-y-2 mt-1 max-h-32 overflow-y-auto pr-1"></div></div>
+      <div><label>Split type</label><div class="flex gap-2 mt-1"><span class="tab active" onclick="setSplitType('equal',this)">Equal</span><span class="tab" onclick="setSplitType('percentage',this)">%</span><span class="tab" onclick="setSplitType('exact',this)">Exact</span></div></div>
+      <div class="grid grid-cols-2 gap-3"><div><label>Date</label><input class="input" id="exp-date" type="date"/></div><div><label>Group (optional)</label><select class="input" id="exp-group"></select></div></div>
+      <div class="flex gap-3 pt-2"><button class="btn-ghost flex-1" onclick="closeModal('addExpenseModal')">Cancel</button><button class="btn-primary flex-1" onclick="addExpense()">Add Expense</button></div>
+    </div>
+  </div>
+</div>
+<section id="features" class="section">...</section>
+<section id="reviews" class="section">...</section>
+
+<!-- Add Friend -->
+<div class="modal-overlay" id="addFriendModal">
+  <div class="modal">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif">Add Friend</h2><button onclick="closeModal('addFriendModal')" class="close-btn">✕</button></div>
+    <div class="space-y-4">
+      <div><label>Name *</label><input class="input" id="friend-name" placeholder="Friend's name"/></div>
+      <div><label>Email *</label><input class="input" id="friend-email" type="email" placeholder="friend@email.com"/></div>
+      <div><label>Phone (optional)</label><input class="input" id="friend-phone" type="tel" placeholder="+91 ..."/></div>
+      <div class="flex gap-3 pt-2"><button class="btn-ghost flex-1" onclick="closeModal('addFriendModal')">Cancel</button><button class="btn-primary flex-1" onclick="addFriend()">Add Friend</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Group -->
+<div class="modal-overlay" id="addGroupModal">
+  <div class="modal">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif">New Group</h2><button onclick="closeModal('addGroupModal')" class="close-btn">✕</button></div>
+    <div class="space-y-4">
+      <div><label>Group Name *</label><input class="input" id="group-name" placeholder="e.g. Goa Trip 2025"/></div>
+      <div><label>Type</label><select class="input" id="group-type"><option value="trip">✈️ Trip</option><option value="home">🏠 Home</option><option value="work">💼 Work</option><option value="other">📦 Other</option></select></div>
+      <div><label>Add Members</label><div id="group-member-checkboxes" class="space-y-2 mt-1 max-h-40 overflow-y-auto pr-1"></div></div>
+      <div class="flex gap-3 pt-2"><button class="btn-ghost flex-1" onclick="closeModal('addGroupModal')">Cancel</button><button class="btn-primary flex-1" onclick="addGroup()">Create Group</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Member to Group -->
+<div class="modal-overlay" id="addMemberModal">
+  <div class="modal">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif">Add Members to Group</h2><button onclick="closeModal('addMemberModal')" class="close-btn">✕</button></div>
+    <div class="space-y-4">
+      <div class="p-3 rounded-xl" style="background:rgba(129,140,248,0.08);border:1px solid rgba(129,140,248,0.2)"><div class="text-xs font-bold uppercase tracking-widest mb-1" style="color:var(--accent2)">Group</div><div class="font-bold" id="add-member-group-name">—</div></div>
+      <div><label>Current Members</label><div id="current-members-display" class="flex flex-wrap gap-2 mt-1 min-h-8"></div></div>
+      <div><label>Select New Members to Add</label><div id="add-member-checkboxes" class="space-y-2 mt-1 max-h-48 overflow-y-auto pr-1"></div></div>
+      <div class="flex gap-3 pt-2"><button class="btn-ghost flex-1" onclick="closeModal('addMemberModal')">Cancel</button><button class="btn-primary flex-1" onclick="confirmAddMembers()"><i class="fas fa-user-plus mr-1"></i>Add Members</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Reminder -->
+<div class="modal-overlay" id="addReminderModal">
+  <div class="modal">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif">Add Reminder</h2><button onclick="closeModal('addReminderModal')" class="close-btn">✕</button></div>
+    <div class="space-y-4">
+      <div><label>Remind Friend *</label><select class="input" id="reminder-friend"></select></div>
+      <div><label>Amount (₹)</label><input class="input" id="reminder-amount" type="number" placeholder="0"/></div>
+      <div><label>Message</label><textarea class="input" id="reminder-msg" rows="3" placeholder="Hey! Can you settle up?"></textarea></div>
+      <div><label>Due Date</label><input class="input" id="reminder-due" type="date"/></div>
+      <div class="flex gap-3 pt-2"><button class="btn-ghost flex-1" onclick="closeModal('addReminderModal')">Cancel</button><button class="btn-primary flex-1" onclick="addReminder()">Set Reminder</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Settle -->
+<div class="modal-overlay" id="settleModal">
+  <div class="modal">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif">Settle Up</h2><button onclick="closeModal('settleModal')" class="close-btn">✕</button></div>
+    <div class="space-y-4">
+      <div class="p-4 rounded-xl text-center" style="background:rgba(110,231,183,0.08)">
+        <div class="text-sm mb-1" style="color:var(--muted)">Settling with</div>
+        <div class="font-extrabold text-xl" id="settle-friend-name">Friend</div>
+        <div class="text-3xl font-extrabold mt-2" style="color:var(--accent)" id="settle-amount">₹0</div>
+      </div>
+      <div><label>Payment Method</label><select class="input"><option>💳 UPI</option><option>🏦 Bank Transfer</option><option>💵 Cash</option></select></div>
+      <div><label>Note (optional)</label><input class="input" id="settle-note" placeholder="Settlement note..."/></div>
+      <div class="flex gap-3 pt-2"><button class="btn-ghost flex-1" onclick="closeModal('settleModal')">Cancel</button><button class="btn-primary flex-1" onclick="settleUp()">Confirm Settlement</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Budget -->
+<div class="modal-overlay" id="budgetModal">
+  <div class="modal">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif">Set Monthly Budget</h2><button onclick="closeModal('budgetModal')" class="close-btn">✕</button></div>
+    <div class="space-y-4">
+      <div class="p-3 rounded-xl text-sm" style="background:rgba(110,231,183,0.08);border:1px solid rgba(110,231,183,0.2);color:var(--muted)">You'll get a warning when you reach 80% of your budget, and an alert when you exceed it.</div>
+      <div><label>Total Monthly Limit (₹)</label><input class="input" type="number" id="quick-limit" placeholder="e.g. 20000"/></div>
+      <div class="grid grid-cols-2 gap-3 mt-3">
+        <div class="p-3 rounded-xl text-center cursor-pointer" style="border:1px solid var(--border);background:var(--surface2)" onclick="setQuickPreset(10000)"><div class="font-bold">₹10,000</div><div class="text-xs" style="color:var(--muted)">Basic</div></div>
+        <div class="p-3 rounded-xl text-center cursor-pointer" style="border:1px solid var(--border);background:var(--surface2)" onclick="setQuickPreset(20000)"><div class="font-bold">₹20,000</div><div class="text-xs" style="color:var(--muted)">Moderate</div></div>
+        <div class="p-3 rounded-xl text-center cursor-pointer" style="border:1px solid var(--border);background:var(--surface2)" onclick="setQuickPreset(35000)"><div class="font-bold">₹35,000</div><div class="text-xs" style="color:var(--muted)">Comfortable</div></div>
+        <div class="p-3 rounded-xl text-center cursor-pointer" style="border:1px solid var(--border);background:var(--surface2)" onclick="setQuickPreset(50000)"><div class="font-bold">₹50,000</div><div class="text-xs" style="color:var(--muted)">High</div></div>
+      </div>
+      <div class="flex gap-3 pt-2"><button class="btn-ghost flex-1" onclick="closeModal('budgetModal')">Cancel</button><button class="btn-primary flex-1" onclick="setQuickBudget()">Set Budget</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="modal-overlay" id="confirmDeleteModal">
+  <div class="modal" style="max-width:380px">
+    <div class="flex items-center justify-between mb-5"><h2 class="font-extrabold text-lg serif" style="color:var(--danger)">Delete All Data?</h2><button onclick="closeModal('confirmDeleteModal')" class="close-btn">✕</button></div>
+    <p class="text-sm mb-5" style="color:var(--muted)">This will permanently delete all your expenses, friends, groups, and reminders. This action cannot be undone.</p>
+    <div class="flex gap-3"><button class="btn-ghost flex-1" onclick="closeModal('confirmDeleteModal')">Cancel</button><button class="btn-danger flex-1" onclick="deleteAllData()"><i class="fas fa-trash mr-2"></i>Yes, Delete Everything</button></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toast-icon">✅</span><span id="toast-msg">Done!</span></div>
+
+<!-- ============================== JS MODULES (dependency order) ============================== -->
+<script src="js/storage.js"></script>
+<script src="js/state.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/helpers.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/authUI.js"></script>
+<script src="js/render.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/actions.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const user = Auth.currentUser();
+  if (user) { launchApp(user); } else { showPage('landing'); }
+});
+</script>
+</body>
+</html>
